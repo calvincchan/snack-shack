@@ -161,7 +161,7 @@ export function buildEmail(report: Report, attachments: Attachments): Email {
       : `<table cellpadding="6" style="border-collapse:collapse">${report.deposits
           .map(
             (d) =>
-              `<tr><td><b>${shortDate(d.sale_date)}</b></td><td>${escapeHtml(d.volunteers)}</td><td style="text-align:right">${money(d.deposit_cents)}</td><td>${revenue(d.revenue_cents)}</td></tr>`,
+              `<tr><td><b>${shortDate(d.sale_date)}</b></td><td>${escapeHtml(d.volunteers)}</td><td>${revenue(d.revenue_cents)}</td></tr>`,
           )
           .join('')}</table>`
 
@@ -185,7 +185,7 @@ export function buildEmail(report: Report, attachments: Attachments): Email {
       ? 'Receipt photos are attached, named by claim number. '
       : ''
 
-  const html = `<div style="font-family:sans-serif;max-width:560px"><h2>To reimburse: ${money(report.to_reimburse_cents)}</h2>${buyerHtml}<h2>Deposits: ${money(report.deposited_cents)}</h2><p>${sinceNote}</p>${depositHtml}<p style="color:#666;font-size:13px">${photos}The CSV ledger is attached.</p></div>`
+  const html = `<div style="font-family:sans-serif;max-width:560px"><h2>To reimburse: ${money(report.to_reimburse_cents)}</h2>${buyerHtml}<h2>Sale days</h2><p>${sinceNote}</p>${depositHtml}<p style="color:#666;font-size:13px">${photos}The CSV ledger is attached.</p></div>`
 
   const depositText =
     report.deposits.length === 0
@@ -193,7 +193,7 @@ export function buildEmail(report: Report, attachments: Attachments): Email {
       : report.deposits
           .map(
             (d) =>
-              `${shortDate(d.sale_date)}  ${money(d.deposit_cents)}  ${d.volunteers}  ${revenue(d.revenue_cents)}`,
+              `${shortDate(d.sale_date)}  ${d.volunteers}  ${revenue(d.revenue_cents)}`,
           )
           .join('\n')
 
@@ -212,7 +212,7 @@ export function buildEmail(report: Report, attachments: Attachments): Email {
           })
           .join('\n\n')
 
-  const text = `To reimburse: ${money(report.to_reimburse_cents)}\n${buyerText}\n\nDeposits: ${money(report.deposited_cents)}\n${sinceNote}\n${depositText}\n\n${photos}The CSV ledger is attached.`
+  const text = `To reimburse: ${money(report.to_reimburse_cents)}\n${buyerText}\n\nSale days\n${sinceNote}\n${depositText}\n\n${photos}The CSV ledger is attached.`
 
   return { subject, html, text, csv: toCsv(report.ledger) }
 }

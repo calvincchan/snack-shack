@@ -273,7 +273,7 @@ Each rule is a query plus a sentence template. Show a sentence only when it appl
 - **Claims email**, sent when the coordinator taps **Send claims to treasurer** (ADR-0017), usually 1–2 days before the monthly PAC meeting:
   - Subject: "ATTN: Treasurer: Snack Shack claims".
   - **To reimburse:** per volunteer (display name plus full name when set, e.g. "Calvin C (Chun Yu Chan)", the name on the cheque), claim numbers with date, store and amount, and the total for the cheque.
-  - **Deposits:** each sale day closed since the last send with date, who closed it, revenue and deposit.
+  - **Sale days:** each sale day closed since the last send with date, who closed it and revenue. No deposit amounts: they confused readers.
   - **Receipt photos attached**, named by claim number ("SS-003.jpg"). No links.
   - **CSV ledger** attached.
 - Claims use their **net** (receipt minus refunds). The email shows net and notes a refund ("SS-002 $32.00, incl. $8.00 refund"). A claim at net $0 is left out. The CSV has a **Refunded** column and calls such a claim "Refunded".
