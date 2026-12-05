@@ -11,6 +11,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     trace: 'on-first-retry',
+    // The database's "today" is Vancouver's. A UTC browser is a day ahead
+    // from 4 pm Pacific, and sale day and paid dates then count as future.
+    timezoneId: 'America/Vancouver',
   },
   // Phone size: the app is for one-handed use at the table.
   projects: [{ name: 'phone', use: { ...devices['Pixel 7'] } }],
