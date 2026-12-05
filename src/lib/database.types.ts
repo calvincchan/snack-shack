@@ -789,13 +789,13 @@ export type Database = {
       claim_lines: {
         Row: {
           cents_left: number | null
-          cost_cents: number | null
-          id: string | null
-          item_name: string | null
-          line_no: number | null
-          pieces: number | null
+          cost_cents: number
+          id: string
+          item_name: string
+          line_no: number
+          pieces: number
           pieces_left: number | null
-          purchase_id: string | null
+          purchase_id: string
         }
         ComputedFields: never
         Relationships: [
@@ -817,15 +817,15 @@ export type Database = {
       }
       claim_refunds: {
         Row: {
-          amount_cents: number | null
-          created_at: string | null
+          amount_cents: number
+          created_at: string
           created_by_name: string | null
-          id: string | null
+          id: string
           note: string | null
-          pieces: number | null
-          purchase_id: string | null
-          purchase_line_id: string | null
-          refunded_on: string | null
+          pieces: number
+          purchase_id: string
+          purchase_line_id: string
+          refunded_on: string
           slip_path: string | null
         }
         ComputedFields: never
@@ -863,22 +863,22 @@ export type Database = {
       claims: {
         Row: {
           buyer_full_name: string | null
-          buyer_id: string | null
-          buyer_name: string | null
+          buyer_id: string
+          buyer_name: string
           claim_label: string | null
-          claim_no: number | null
-          created_at: string | null
+          claim_no: number
+          created_at: string
           created_by: string | null
-          id: string | null
+          id: string
           net_cents: number | null
           paid_at: string | null
           paid_by: string | null
           payment_note: string | null
-          purchased_on: string | null
-          receipt_path: string | null
+          purchased_on: string
+          receipt_path: string
           refunded_cents: number | null
-          status: Database['public']['Enums']['claim_status'] | null
-          store: string | null
+          status: Database['public']['Enums']['claim_status']
+          store: string
           total_cents: number | null
         }
         ComputedFields: never
@@ -911,16 +911,16 @@ export type Database = {
       }
       insights_items: {
         Row: {
-          bundle_size: number | null
-          item_id: string | null
+          bundle_size: number
+          item_id: string
           last_counted_at: string | null
           made_by_repack: boolean | null
           margin: number | null
-          name: string | null
+          name: string
           pieces_gone: number | null
           price_cents: number | null
           revenue_estimate_cents: number | null
-          unit_cost_cents: number | null
+          unit_cost_cents: number
         }
         ComputedFields: never
         Relationships: []
@@ -928,9 +928,9 @@ export type Database = {
       insights_low_margin_items: {
         Row: {
           bought_since: number | null
-          item_id: string | null
+          item_id: string
           margin: number | null
-          name: string | null
+          name: string
         }
         ComputedFields: never
         Relationships: []
@@ -956,7 +956,7 @@ export type Database = {
         Row: {
           difference_cents: number | null
           revenue_cents: number | null
-          sale_date: string | null
+          sale_date: string
           usual_cents: number | null
         }
         ComputedFields: never
@@ -964,8 +964,8 @@ export type Database = {
       }
       insights_slowest_item: {
         Row: {
-          item_id: string | null
-          name: string | null
+          item_id: string
+          name: string
           pieces_gone: number | null
         }
         ComputedFields: never
@@ -985,7 +985,7 @@ export type Database = {
       item_counts: {
         Row: {
           bought_since: number | null
-          item_id: string | null
+          item_id: string
           last_counted_at: string | null
           last_counted_pieces: number | null
           pieces_gone: number | null
@@ -996,12 +996,12 @@ export type Database = {
       }
       item_overview: {
         Row: {
-          archived: boolean | null
+          archived: boolean
           bought_since: number | null
-          bundle_size: number | null
-          created_at: string | null
+          bundle_size: number
+          created_at: string
           created_by: string | null
-          id: string | null
+          id: string
           in_repacks: boolean | null
           is_new: boolean | null
           last_bought_by: string | null
@@ -1009,50 +1009,50 @@ export type Database = {
           last_counted_at: string | null
           last_counted_pieces: number | null
           made_by_repack: boolean | null
-          name: string | null
+          name: string
           on_hand: number | null
           pieces_gone: number | null
           price_cents: number | null
           repacked_since: number | null
-          storage: Database['public']['Enums']['storage_kind'] | null
-          type: Database['public']['Enums']['item_type'] | null
-          unit_cost_cents: number | null
-          updated_at: string | null
+          storage: Database['public']['Enums']['storage_kind']
+          type: Database['public']['Enums']['item_type']
+          unit_cost_cents: number
+          updated_at: string
           updated_by: string | null
           updated_by_name: string | null
-          version: number | null
+          version: number
         }
         ComputedFields: never
         Relationships: []
       }
       item_stock: {
         Row: {
-          archived: boolean | null
-          bundle_size: number | null
-          created_at: string | null
+          archived: boolean
+          bundle_size: number
+          created_at: string
           created_by: string | null
-          id: string | null
-          name: string | null
+          id: string
+          name: string
           on_hand: number | null
           price_cents: number | null
-          storage: Database['public']['Enums']['storage_kind'] | null
-          type: Database['public']['Enums']['item_type'] | null
-          unit_cost_cents: number | null
-          updated_at: string | null
+          storage: Database['public']['Enums']['storage_kind']
+          type: Database['public']['Enums']['item_type']
+          unit_cost_cents: number
+          updated_at: string
           updated_by: string | null
-          version: number | null
+          version: number
         }
         ComputedFields: never
         Relationships: []
       }
       last_claims_send: {
         Row: {
-          claim_count: number | null
-          id: string | null
-          sent_at: string | null
-          sent_by_name: string | null
-          sent_to: string | null
-          total_cents: number | null
+          claim_count: number
+          id: string
+          sent_at: string
+          sent_by_name: string
+          sent_to: string
+          total_cents: number
         }
         ComputedFields: never
         Relationships: []
@@ -1070,10 +1070,10 @@ export type Database = {
           open_diff_cents: number | null
           open_note: string | null
           opened_by_name: string | null
-          phase: Database['public']['Enums']['sale_phase'] | null
+          phase: Database['public']['Enums']['sale_phase']
           revenue_cents: number | null
-          sale_date: string | null
-          sale_day_id: string | null
+          sale_date: string
+          sale_day_id: string
           selling_at: string | null
         }
         ComputedFields: never

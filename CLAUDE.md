@@ -39,10 +39,10 @@ Vite + React + TypeScript (strict), shadcn/ui + Tailwind, `lucide-react`, TanSta
 
 ```bash
 pnpm dev                 # app
-supabase start           # local Supabase
+pnpm exec supabase start # local Supabase
 pnpm db:reset            # apply migrations + seed, then db:sync
 pnpm db:sync             # regenerate database.types.ts + schema.sql (run after any migration)
-supabase test db         # pgTAP tests (money and stock rules)
+pnpm exec supabase test db # pgTAP tests (money and stock rules)
 pnpm test                # Vitest
 pnpm test:e2e            # Playwright
 pnpm lint && pnpm typecheck

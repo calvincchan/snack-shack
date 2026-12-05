@@ -35,11 +35,8 @@ jobs:
 
       # The end-to-end tests sign in for real: magic links go to the local
       # Supabase and are read back out of Mailpit.
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-
-      - run: supabase start
+      # The CLI version comes from package.json, the same one used locally.
+      - run: pnpm exec supabase start
 
       - run: pnpm test:e2e
 
@@ -66,13 +63,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - uses: supabase/setup-cli@v1
-        with:
-          version: 2.121.0
+      # The CLI version comes from package.json, the same one used locally, so
+      # the generated types match what a developer commits.
+      - run: pnpm exec supabase start
 
-      - run: supabase start
-
-      - run: supabase test db
+      - run: pnpm exec supabase test db
 
       # A migration must ship with the types and the schema dump it produces.
       - name: Types and schema dump are up to date
