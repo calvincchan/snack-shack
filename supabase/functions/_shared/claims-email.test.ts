@@ -114,15 +114,22 @@ describe('buildEmail', () => {
     expect(email.html).toContain('<h3>Yuki: cheque for $77.07')
   })
 
-  it('says which sale days the deposits cover', () => {
+  it('leaves out deposit amounts', () => {
+    expect(email.html).not.toContain('Deposits')
+    expect(email.text).not.toContain('Deposits')
+    expect(email.html).not.toContain('$137.00')
+    expect(email.html).not.toContain('$283.00')
+    expect(email.text).not.toContain('$137.00')
+  })
+
+  it('says which sale days the email covers', () => {
     expect(email.html).toContain('since the last email on Sep 21.')
     const first = buildEmail({ ...report, since: null }, attachments)
     expect(first.html).toContain('Every sale day closed so far.')
   })
 
-  it('lists each deposit with who closed it and the revenue', () => {
+  it('lists each sale day with who closed it and the revenue', () => {
     expect(email.html).toContain('Sep 22')
-    expect(email.html).toContain('$137.00')
     expect(email.html).toContain('Yuki, Priya')
     expect(email.html).toContain('revenue $90.00')
     expect(email.html).toContain('revenue $85.00')
