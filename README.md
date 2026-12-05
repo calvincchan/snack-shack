@@ -17,10 +17,10 @@ Stack: Vite, React, TypeScript, shadcn/ui, Tailwind, TanStack Query, Supabase.
 
 ```bash
 pnpm dev                 # app
-pnpm exec supabase start # local Supabase
+supabase start           # local Supabase
 pnpm db:reset            # apply migrations + seed, then db:sync
 pnpm db:sync             # regenerate src/lib/database.types.ts + supabase/schema.sql
-pnpm exec supabase test db # pgTAP tests
+supabase test db         # pgTAP tests
 pnpm test                # Vitest
 pnpm test:e2e            # Playwright
 pnpm lint && pnpm typecheck
