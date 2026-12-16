@@ -1,7 +1,7 @@
 -- Mark paid, mark unpaid, the send record and the buyer rule (ADR-0017, pgTAP).
 -- Run with: supabase test db
 begin;
-select plan(25);
+select plan(26);
 
 set local client_min_messages = warning;
 truncate table auth.users, public.items, public.sale_days cascade;
@@ -106,8 +106,10 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select is((select jsonb_array_length(public.claims_report() -> 'to_reimburse'))::int, 2,
   'the report lists a card per volunteer owed, claim by claim');
 select is((select (public.claims_report() ->> 'to_reimburse_cents')::int), 3800, 'the report total is net');
-select is((select public.claims_report() -> 'to_reimburse' -> 0 ->> 'buyer_full_name'), 'Priya Patel',
+select is((select public.claims_report() -> 'to_reimburse' -> 1 ->> 'buyer_full_name'), 'Priya Patel',
   'the report carries the name on the cheque');
+select is((select string_agg(b ->> 'buyer_name', ',' order by n) from jsonb_array_elements(public.claims_report() -> 'to_reimburse') with ordinality as r(b, n)),
+  'Yuki,Priya', 'cards come in order of each volunteer''s oldest claim, not by name');
 select lives_ok($$ select public.record_claims_send('treasurer@example.com', 2, 3800) $$, 'the coordinator records a send');
 select is((select sent_by_name || '|' || sent_to from public.last_claims_send), 'Calvin|treasurer@example.com',
   'Last sent shows who sent it and to whom');
