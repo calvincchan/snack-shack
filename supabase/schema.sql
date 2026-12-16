@@ -247,6 +247,7 @@ begin
      where c.phase = 'closed' and (v_since is null or c.closed_at > v_since)
   ), owed as (
     select c.buyer_id, c.buyer_name, c.buyer_full_name,
+           min(c.claim_no) as first_claim_no,
            sum(c.net_cents)::int as total_cents,
            jsonb_agg(jsonb_build_object(
              'id', c.id, 'label', c.claim_label, 'purchased_on', c.purchased_on,
@@ -260,7 +261,7 @@ begin
     'since', v_since,
     'deposits', coalesce((select jsonb_agg(to_jsonb(dep) order by dep.sale_date) from dep), '[]'),
     'deposited_cents', coalesce((select sum(deposit_cents) from dep), 0)::int,
-    'to_reimburse', coalesce((select jsonb_agg(to_jsonb(owed) order by owed.buyer_name) from owed), '[]'),
+    'to_reimburse', coalesce((select jsonb_agg(to_jsonb(owed) - 'first_claim_no' order by owed.first_claim_no) from owed), '[]'),
     'to_reimburse_cents', coalesce((select sum(total_cents) from owed), 0)::int,
     'ledger', coalesce((
       select jsonb_agg(jsonb_build_object(
